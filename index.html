@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Saved Atlas · Map your Google Maps lists</title>
+<meta name="description" content="Import lists from the Saved section of Google Takeout. Browse your map by country, region, metro area and city, then plan routes and compare months. Files stay in your browser.">
+<link rel="icon" href="compass.svg" type="image/svg+xml">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="welcome.css">
+<script src="import.js" defer></script>
+<script src="geocode.js" defer></script>
+<script src="planner.js" defer></script>
+<script src="welcome.js" defer></script>
+<script src="terrain.js" defer></script>
+<script src="climate.js" defer></script>
+</head>
+<body class="welcome">
+<div id="home">
+ <header class="mast"><div class="wrap mastInner">
+  <div class="wordmark"><img src="compass.svg" alt="" width="38" height="38">Saved Atlas</div>
+  <nav aria-label="Start"><button id="privacyBtn"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Privacy</button>
+  <button class="sample" id="sampleBtn">Try a sample <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button></nav>
+ </div></header>
+ <main class="wrap intro">
+  <div class="titleBlock">
+   <h1>Your saved places,<br><em>on one map.</em></h1>
+   <p>Turn your Google Maps lists into a travel atlas. Explore by city or metro area, build routes and compare months to visit.</p>
+  </div>
+  <section class="guide" aria-labelledby="guideTitle">
+   <h2 id="guideTitle">How to get your lists</h2>
+   <ol>
+    <li><span>1</span><div>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout <svg width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a> and click <b>Deselect all</b>.</div></li>
+    <li class="keyStep"><span>2</span><div><b>Check only <mark>Saved</mark>.</b> <strong>Skip both Maps sections.</strong><small>Find “Saved” under S. It contains your lists, including <i>Want to go</i> and <i>Favorites</i>.</small></div></li>
+    <li><span>3</span><div>Click <b>Next step</b>, choose <b>Export once</b> and select <b>Create export</b>. Download the ZIP when it’s ready.</div></li>
+   </ol>
+  </section>
+  <section id="importPanel" aria-label="Import Google Takeout lists">
+   <div id="dropzone">
+    <div id="pickPanel">
+     <img src="map.svg" alt="" width="324" height="202" class="mapArt">
+     <h2>Drop your ZIP or CSV here</h2>
+     <p class="desktopHint">Use the whole Takeout ZIP or pick CSV files from the <b>Saved</b> folder.</p>
+     <p class="mobileHint">In <a href="#guideTitle">Google Takeout</a>, check only <b>Saved</b>.<br><strong>Skip both Maps sections.</strong></p>
+     <button id="browse" class="fileBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Choose files</button>
+     <input id="importFiles" type="file" multiple accept=".csv,.zip,text/csv,application/zip" hidden aria-label="Choose a ZIP or CSV from Saved">
+    </div>
+    <div id="selection" hidden>
+     <h2>Choose your lists</h2>
+     <p>Only selected lists will appear on the map.</p>
+     <div class="selectionBar"><button id="selectAll">Select all</button><button id="selectNone">Clear</button><span id="selectionCount"></span></div>
+     <div id="listChoices"></div>
+     <button id="continueBtn" class="fileBtn">Open atlas</button>
+     <button class="startOver">Choose different files</button>
+    </div>
+    <div id="working" aria-live="polite" hidden><img src="compass.svg" alt="" width="70" height="70"><h2 id="stage">Reading your file…</h2><p id="detail"></p></div>
+    <p id="fileError" role="alert" hidden></p>
+   </div>
+   <div class="privacyLine"><svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg>Files stay in your browser. No uploads to a server.</div>
+   <noscript>Enable JavaScript to import your list on this device.</noscript>
+  </section>
+ </main>
+ <footer class="wrap landingFoot"><span>Saved Atlas <span class="littleDot">·</span> Independent trip planner</span><button id="helpBtn">Import help</button><a href="https://github.com/Khayoon/saved-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+ <dialog id="privacyDialog" aria-labelledby="privacyTitle">
+  <h2 id="privacyTitle">Your lists stay on this device</h2>
+  <p>This site downloads the same map and monthly weather data for everyone. Your browser opens the selected files locally. The app sends no place names, coordinates, lists or notes to a server.</p>
+  <p>GitHub Pages serves the site and receives normal page requests. Choosing a link to Google Maps or Directions shares that destination or route with Google.</p>
+  <p>Refresh the page or use <b>New list</b> to clear your session. Export a copy of your trip before leaving if you want to keep it.</p>
+  <button class="fileBtn closeInfo">Got it</button>
+ </dialog>
+ <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Finding the right file</h2>
+  <p>In <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout</a>, choose <b>Deselect all</b>, scroll to <b>Saved</b> and select only that box. Skip both products with Maps in their names.</p>
+  <p>Choose <b>Next step → Export once → Create export</b>. When Google emails you, download the ZIP. Open it here or extract it and choose a list such as <b>Takeout/Saved/Want to go.csv</b>.</p>
+  <p>A Maps-only archive with Saved Places.json or labeled addresses has different data. Export <b>Saved</b> to get the lists. Links without a location stay in <b>Check location</b>.</p>
+  <p>Use a current browser. Choose up to 50,000 distinct places at a time, with a maximum of 32 MB per CSV and 64 MB of selected CSVs in total. For a large or multipart ZIP, extract just the CSVs first.</p>
+  <button class="fileBtn closeInfo">Got it</button>
+ </dialog>
+</div>
+<div id="workspace" hidden>
+<header id="top">
+ <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="17.5" stroke="currentColor" stroke-width="1.8"/><circle cx="21" cy="21" r="13.8" stroke="currentColor" opacity=".3" stroke-dasharray="1 3"/><path d="M28 6L25.6 24.4L14 36L16.4 17.6Z" fill="#dd753b"/><path d="M28 6L25.6 24.4L16.4 17.6Z" fill="#115849"/><circle cx="21" cy="21" r="2" fill="white"/></svg>Saved Atlas</div>
+ <nav id="tabs" aria-label="Views"></nav>
+ <div class="tools"><button data-act="newList" id="newList" title="Clear this session and import another file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M4 14v6h16v-6"/></svg><span>New list</span></button><button data-act="about" class="round" title="About this atlas" aria-label="About this atlas" id="aboutButton"></button><button data-act="trip" id="tripButton"></button></div>
+</header>
+<div id="mobile"><button data-act="filters" id="filterMobile">Filters</button><button data-act="showlist">List</button><button data-act="showmap">Map & details</button></div>
+<main id="app">
+ <aside id="sidebar" aria-label="Filters">
+  <div class="sectionHeader"><h2>Filters</h2><button data-act="reset" class="plain">Reset all</button><button data-act="closefilters" class="phone round" aria-label="Close filters">×</button></div>
+  <div class="search"><span id="lens"></span><input id="q" type="search" aria-label="Find places, metros, notes or IDs" placeholder="Place or metro" autocomplete="off"></div>
+  <div id="location"></div>
+  <div class="line"></div>
+  <div id="weather"></div>
+  <button class="plain textlink" data-act="about">How months are ranked</button>
+  <div class="line"></div>
+  <div id="options"></div>
+  <div id="checks"></div>
+  <div class="foot" id="summary"></div>
+  <button data-act="closefilters" class="phone primary done">Show results</button>
+ </aside>
+ <div id="shade" data-act="closefilters"></div>
+ <section id="results" aria-label="Results">
+  <div id="bar"></div>
+  <div id="roll" tabindex="0"></div>
+  <div id="actions"></div>
+ </section>
+ <section id="focus" aria-label="Map and details">
+  <div id="mapbox">
+    <canvas id="world" aria-label="Offline map of matching places. Use the list for keyboard access."></canvas>
+    <div class="mapTag" id="mapTag"></div>
+    <div id="mapTools"><button class="mapbutton" title="Zoom in" data-act="plus" aria-label="Zoom in">+</button><button class="mapbutton" title="Zoom out" data-act="minus" aria-label="Zoom out">−</button><button class="mapbutton" title="Fit places" aria-label="Fit places" data-act="fit"></button><button class="mapbutton" title="Expand map" aria-label="Toggle full map" data-act="expand"></button></div>
+    <div id="mapTip" hidden></div>
+    <div id="mapNote"></div>
+    <button id="contextMap" data-act="context" title="Show this area on the map" aria-label="Show wider area" hidden><canvas id="mini"></canvas><span id="miniName"></span></button>
+    <div id="mapKey"><i></i><span>Places</span><span class="sep">/</span> Estimated locations</div>
+  </div>
+  <div id="inspector"></div>
+ </section>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+</div>
+</body></html>

@@ -1,0 +1,16 @@
+# Keep Takeout archives, trip backups and personal exports out of version control
+*.zip
+*.tar*
+*.gz
+*.csv
+*.json
+*.xlsx
+*.kml
+*.kmz
+*.gpx
+*.env*
+Takeout/
+Saved/
+node_modules/
+.DS_Store
+Thumbs.db
