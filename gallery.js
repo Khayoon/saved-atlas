@@ -36,34 +36,36 @@
   }
   return loading.get(i)
  }
- function dissolve(parent){
-  parent.querySelector(':scope > .previousFrame')?.remove();
-  if(motion.matches||!parent.animate)return;
-  const old=parent.cloneNode(true);
-  old.classList.add('previousFrame');old.inert=true;old.setAttribute('aria-hidden','true');
-  parent.append(old);
-  const fade=old.animate([{opacity:1},{opacity:0}],{duration:560,easing:'ease-in-out',fill:'forwards'});
+ function swapImage(button,image){
+  button.querySelector('img[aria-hidden]')?.remove();
+  const old=button.querySelector('img');
+  if(motion.matches||!old.animate){old.replaceWith(image);return}
+  // Leave the decoded image in place over its replacement. Keep only one caption.
+  old.setAttribute('aria-hidden','true');
+  old.before(image);
+  const fade=old.animate([{opacity:1},{opacity:0}],{duration:460,easing:'ease-in-out',fill:'forwards'});
   fade.onfinish=fade.oncancel=()=>old.remove()
+  button.querySelector('.photoLabel,.mapLabel').animate(
+   [{opacity:0},{opacity:0,offset:.42},{opacity:1}],{duration:520})
  }
  function paint(i,images){
   if(group===i)return;
-  dissolve(scenes);dissolve(shelf);
   for(let slot=0;slot<size;slot++){
    const entry=cards[i*size+slot],photo=photos[slot],sheet=maps[slot];
    const shot=images[slot*2],thumb=images[slot*2+1];
    shot.alt=entry.alt;thumb.alt=entry.mapAlt;
-   photo.querySelector('img').replaceWith(shot);
+   shot.dataset.title=entry.title;
+   thumb.dataset.map=entry.map;
+   swapImage(photo,shot);
    photo.querySelector('b').textContent=entry.name;
    photo.querySelector('.photoLabel span').lastChild.nodeValue=entry.subtitle;
    photo.setAttribute('aria-label','Enlarge photo of '+entry.title);
    photo.dataset.title=entry.title;photo.dataset.source=entry.source;
    photo.dataset.credit=entry.credit;photo.dataset.license=entry.license;
-   sheet.querySelector('img').replaceWith(thumb);
+   swapImage(sheet,thumb);
    sheet.querySelector('.mapLabel').firstChild.nodeValue=entry.map;
    sheet.setAttribute('aria-label','Enlarge sample map of '+entry.map+', '+entry.count+' places');
    sheet.dataset.title=entry.map;sheet.dataset.full=entry.full;
-   sheet.classList.toggle('narrowSheet',entry.map==='United Kingdom');
-   sheet.classList.toggle('germanSheet',entry.map==='Germany');
    photo.classList.toggle('longName',entry.name.length>11)
   }
   group=i;
