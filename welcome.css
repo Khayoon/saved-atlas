@@ -99,6 +99,16 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
 .cover.longName::after{background:linear-gradient(0deg,#041d24db,rgba(4,28,28,.30) 40%,transparent 65%)}
 .scene img[data-title^="Machu"]{object-position:60% 50%}
 .scene img[data-title^="Wadi"]{object-position:50% 72%}
+.scene img[data-title^="Skógafoss"]{object-position:50% 27%}
+.scene img[data-title^="Tokyo Tower"]{object-position:50% 28%}
+.scene img[data-title^="Glenfinnan"]{object-position:36% 55%}
+.scene img[data-title^="Golden Gate"]{object-position:60% 50%}
+.scene img[data-title^="Khor Virap"]{object-position:38% 50%}
+.placeText{font-style:normal}
+.photoLabel b,.placeText,.mapLabel span{overflow-wrap:anywhere;text-wrap:balance}
+.mapLabel span{min-width:0}
+.galleryControls{flex-shrink:0}
+#setNumber{min-width:44px;white-space:nowrap}
 .mapSamples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sheet{display:block;text-align:left;cursor:zoom-in;min-width:0;color:#224e44}
 .mapCrop{aspect-ratio:1.62;border-radius:12px;box-shadow:inset 0 0 0 1px #1055450d;background:#e1eeee}
@@ -106,6 +116,13 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
 .mapCrop img{width:141.5%;height:auto;left:-4.6%;top:50%;transform:translateY(-50.7%);transform-origin:38.5% 50.7%}
 .mapCrop img[data-map="United Kingdom"]{width:181%;left:-5%;transform:translateY(-53%);transform-origin:30% 53%}
 .mapCrop img[data-map="Germany"]{width:147%;left:-6%;transform:translateY(-50%)}
+.mapCrop img[data-map="Colombia & Guyana"]{width:182%;left:0;transform:translateY(-51%)}
+.mapCrop img[data-map="United States"]{width:154%;left:-6%;transform:translateY(-51%)}
+.mapCrop img[data-map="Italy"],.mapCrop img[data-map="Spain"]{width:154%;left:-3%}
+.mapCrop img[data-map="Japan"]{width:166%;left:-6%}
+.mapCrop img[data-map="Turkey"]{width:149%;left:-1%}
+.mapCrop img[data-map="Portugal"],.mapCrop img[data-map="Tunisia"]{width:165%;left:-14%}
+.mapCrop img[data-map="France"]{width:157%;left:-4%}
 .mapLabel{gap:3px;font-weight:600;font-size:14px;line-height:1.25;padding:9px 2px 0}
 .expandArt{color:#447266}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -181,4 +198,6 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
 body.welcome:has(#galleryDialog[open]){overflow:hidden}
 @media(max-width:740px){#dropzone .mobileHint{font-size:13px}.dropHint{text-wrap:balance}}
 @media(max-width:380px){#toggleRotation{width:36px}#toggleRotation span{display:none}.mapHeading h2{font-size:17px}.mapLabel{font-size:11px}.cover.longName .photoLabel b{font-size:20px}.scene.longName:not(.cover) .photoLabel b{font-size:14px}}
+@media(max-width:740px){.mapLabel span{font-size:clamp(11px,3vw,12.5px)}.mapLabel{min-height:43px}.mapHeading h2{white-space:nowrap}}
+@media(max-width:345px){.galleryControls button{min-width:32px}.mapHeading h2{font-size:16px}#setNumber{font-size:12px;min-width:39px}}
 @media(max-width:360px){.mast nav{gap:6px;font-size:12px}.wordmark{font-size:18px}.wordmark img{width:25px}.mast .sample{padding:6px}.privacyLine{font-size:11px}#pickPanel{gap:9px}}

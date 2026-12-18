@@ -1,25 +1,56 @@
 'use strict';
 // Use each photo and its two map sizes as a single record. Nothing here reads an imported list.
 (()=>{
+ // Shuffle complete photo/map pairs. Try a new order if the remaining pairs
+ // would force a duplicate country or region into one of the three slots.
+ function shuffleDeck(records,previous=[],random=Math.random){
+  const width=3, opening=new Set(previous);
+  if(records.length%width||!records.length)throw Error('Use full groups of three destinations');
+  for(let trial=0;trial<100;trial++){
+   const bag=records.slice(),deck=[];
+   for(let i=bag.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [bag[i],bag[j]]=[bag[j],bag[i]]
+   }
+   while(bag.length){
+    const start=deck.length-deck.length%width;
+    const group=deck.slice(start);
+    const adjacent=trial<70?deck.slice(Math.max(start-width,0),start):[];
+    if(bag.length+group.length===width&&trial<70)adjacent.push(...deck.slice(0,width));
+    const next=bag.findIndex(p=>{
+     if(!start&&opening.has(p.id))return false;
+     if(group.some(q=>q.country===p.country||q.region===p.region))return false;
+     if(adjacent.some(q=>q.region===p.region))return false;
+     return group.length<width-1||group.some(q=>p.continent!==q.continent)
+    });
+    if(next===-1)break;
+    deck.push(...bag.splice(next,1))
+   }
+   if(!bag.length)return deck
+  }
+  return records.slice()
+ }
+ if(typeof document==='undefined'){module.exports=shuffleDeck;return}
  const $=id=>document.getElementById(id);
  const gallery=document.querySelector('.gallery'),scenes=gallery.querySelector('.scenes'),shelf=gallery.querySelector('.mapSamples');
  const photos=Array.from(scenes.querySelectorAll('.scene')),maps=Array.from(shelf.querySelectorAll('.sheet'));
  const size=photos.length,interval=6000;
  const dialog=$('galleryDialog'),frame=$('zoomFrame'),zoom=$('zoomArt'),art=$('largeArt');
- const cards=photos.map((node,i)=>{
-  const shot=node.querySelector('img'),sheet=maps[i],thumb=sheet.querySelector('img');
-  return {...node.dataset,name:node.querySelector('b').textContent,subtitle:node.querySelector('.photoLabel span').textContent,
-   src:shot.getAttribute('src'),alt:shot.alt,map:sheet.dataset.title,full:sheet.dataset.full,
-   preview:thumb.getAttribute('src'),mapAlt:thumb.alt,count:thumb.alt.match(/[\d,]+/)[0]}
- });
- for(const item of $('moreDestinations').content.querySelectorAll('article')){
-  const [shot,thumb]=item.querySelectorAll('img');
-  cards.push({...item.dataset,...thumb.dataset,src:shot.getAttribute('src'),alt:shot.alt,
-   preview:thumb.getAttribute('src'),mapAlt:thumb.alt})
+ const sheets=new Map();
+ for(const img of $('regionMaps').content.querySelectorAll('img')){
+  sheets.set(img.dataset.region,{...img.dataset,preview:img.getAttribute('src'),mapAlt:img.alt})
  }
+ const catalog=Array.from($('destinations').content.querySelectorAll('img'),(img,id)=>{
+  const map=sheets.get(img.dataset.region);
+  return {...img.dataset,...map,id,src:img.getAttribute('src'),alt:img.alt}
+ });
+ // Retain just the three public photo numbers on this history entry so a
+ // refresh can exclude them. Some file viewers disable history changes.
+ const cards=shuffleDeck(catalog,history.state?.galleryStart);
+ try{history.replaceState({...history.state,galleryStart:cards.slice(0,size).map(p=>p.id)},'')}catch{}
  const total=cards.length/size,motion=matchMedia('(prefers-reduced-motion: reduce)');
  const toggle=$('toggleRotation'),number=$('setNumber');
- let group=0,requested=0,timer,preload,version=0,playing=!motion.matches;
+ let group=-1,requested=0,timer,preload,version=0,playing=!motion.matches;
  let current=0,region=false,zoomed=false,drag=null,suppressClick=false;
  const wrap=i=>(i+total)%total;
  const loading=new Map();
@@ -39,7 +70,7 @@
  function swapImage(button,image){
   button.querySelector('img[aria-hidden]')?.remove();
   const old=button.querySelector('img');
-  if(motion.matches||!old.animate){old.replaceWith(image);return}
+  if(group<0||motion.matches||!old.animate){old.replaceWith(image);return}
   // Leave the decoded image in place over its replacement. Keep only one caption.
   old.setAttribute('aria-hidden','true');
   old.before(image);
@@ -58,14 +89,12 @@
    thumb.dataset.map=entry.map;
    swapImage(photo,shot);
    photo.querySelector('b').textContent=entry.name;
-   photo.querySelector('.photoLabel span').lastChild.nodeValue=entry.subtitle;
+   photo.querySelector('.placeText').textContent=entry.subtitle;
    photo.setAttribute('aria-label','Enlarge photo of '+entry.title);
-   photo.dataset.title=entry.title;photo.dataset.source=entry.source;
-   photo.dataset.credit=entry.credit;photo.dataset.license=entry.license;
    swapImage(sheet,thumb);
-   sheet.querySelector('.mapLabel').firstChild.nodeValue=entry.map;
+   sheet.querySelector('.mapLabel span').textContent=entry.short||entry.map;
    sheet.setAttribute('aria-label','Enlarge sample map of '+entry.map+', '+entry.count+' places');
-   sheet.dataset.title=entry.map;sheet.dataset.full=entry.full;
+   photo.disabled=sheet.disabled=false;
    photo.classList.toggle('longName',entry.name.length>11)
   }
   group=i;
@@ -138,6 +167,15 @@
    window.addEventListener('pointercancel',release,true)
   })
  }
+ // Start with the shuffled cards immediately. Never fetch the whole gallery
+ // to display the first three images on the file picker page.
+ const first=cards.slice(0,size).flatMap(p=>[p.src,p.preview]).map(url=>{
+  const img=new Image();
+  img.fetchPriority='high';
+  img.src=url;
+  return img
+ });
+ paint(0,first);
  play(playing);
  function creditLink(url,name){
   const a=document.createElement('a');
@@ -162,8 +200,7 @@
   const credits=$('galleryCredit');
   credits.replaceChildren();
   if(!region){
-   const license={'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'}[d.license];
-   credits.append(creditLink(d.authorUrl||d.source,d.credit),' · ',creditLink(license,d.license),' · ',creditLink(d.source,'Wikimedia Commons'))
+   credits.append(creditLink(d.authorUrl||d.source,d.credit),' · ',creditLink(d.licenseUrl,d.license),' · ',creditLink(d.source,'Wikimedia Commons'))
   }
   $('galleryTitle').textContent=region?d.map:d.title;
   $('galleryIndex').textContent=(current+1)+' / '+cards.length;

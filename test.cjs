@@ -6,22 +6,89 @@ const {deflateRawSync} = require('node:zlib');
 const {readFileSync,statSync} = require('node:fs');
 const {join} = require('node:path');
 
-test('Each slideshow photo has its own matching map preview and full-size map',()=>{
-  const html=readFileSync(join(__dirname,'index.html'),'utf8');
-  const files=[...html.matchAll(/(?:data-full|src)="gallery\/([^"]+)"/g)].map(match=>match[1]);
-  const photos=files.filter(file=>file.endsWith('.jpg'));
-  const previews=files.filter(file=>file.endsWith('-preview.png'));
-  const maps=files.filter(file=>file.endsWith('.png')&&!file.endsWith('-preview.png'));
-  const pairs=[
-    ['positano','southern-europe'],['lake-louise','canada'],['kyoto','east-asia'],
-    ['machu-picchu','south-america'],['wadi-rum','west-asia'],['reine','northern-europe'],
-    ['oia','greece'],['tower-bridge','united-kingdom'],['ha-long','southeast-asia'],
-    ['mont-saint-michel','western-europe'],['neuschwanstein','germany'],['chefchaouen','north-africa']
-  ];
-  assert.deepEqual(photos,pairs.map(([photo])=>photo+'.jpg'));
-  assert.deepEqual(previews,pairs.map(([,map])=>map+'-preview.png'));
-  assert.deepEqual(maps,pairs.map(([,map])=>map+'.png'));
-  for(const file of files) assert.ok(statSync(join(__dirname,'gallery',file)).size>0,file);
+const shuffleDeck=require('./gallery.js');
+const galleryPage=readFileSync(join(__dirname,'index.html'),'utf8');
+function imagesIn(id){
+  const block=galleryPage.split('<template id="'+id+'">')[1].split('</template>')[0];
+  return Array.from(block.matchAll(/<img [^>]+>/g),([tag],id)=>({
+    id,...Object.fromEntries(Array.from(tag.matchAll(/(?:data-)?([a-z-]+)="([^"]*)"/g),m=>[m[1],m[2]]))
+  }));
+}
+const catalog=imagesIn('destinations');
+test('Each destination has a credited photo and the correct preview and full map',()=>{
+  const expected={
+    'southern-europe':'positano taormina',
+    'canada':'lake-louise vancouver',
+    'east-asia':'kyoto wuzhen',
+    'south-america':'machu-picchu iguazu',
+    'west-asia':'wadi-rum cyprus petra',
+    'northern-europe':'reine skogafoss nyhavn',
+    'greece':'oia athens',
+    'united-kingdom':'tower-bridge glenfinnan edinburgh',
+    'southeast-asia':'ha-long angkor wat-arun batu',
+    'western-europe':'mont-saint-michel bruges brussels',
+    'germany':'neuschwanstein rothenburg',
+    'north-africa':'chefchaouen',
+    'australia-new-zealand':'milford uluru',
+    'colombia-guyana':'cocora guatape',
+    'united-states':'antelope bryce monument yosemite yellowstone golden-gate',
+    'switzerland-austria':'hallstatt matterhorn salzburg',
+    'france':'gordes carcassonne colmar louvre',
+    'italy':'rome florence cinque-terre portofino milan',
+    'spain':'alhambra segovia',
+    'portugal':'belem',
+    'turkey':'istanbul ephesus',
+    'south-caucasus':'armenia mestia',
+    'iran':'persepolis',
+    'central-asia':'bukhara',
+    'tunisia':'el-jem',
+    'egypt-libya':'saqqara',
+    'singapore':'singapore',
+    'japan':'tokyo osaka',
+    'southern-africa':'cape'
+  };
+  const maps=imagesIn('regionMaps');
+  const files=new Set();
+  for(const sheet of maps){
+    assert.equal(sheet.src,'gallery/'+sheet.region+'-preview.png');
+    assert.equal(sheet.full,'gallery/'+sheet.region+'.png');
+    assert.ok(sheet.map&&sheet.count&&sheet.alt);
+    files.add(sheet.src);files.add(sheet.full);
+    const names=catalog.filter(p=>p.region===sheet.region).map(p=>p.src);
+    assert.deepEqual(names.sort(),expected[sheet.region].split(' ').map(k=>'gallery/'+k+'.jpg').sort());
+  }
+  for(const photo of catalog){
+    assert.ok(photo.name&&photo.title&&photo.alt&&photo.credit&&photo.country&&photo.continent);
+    assert.ok(photo.source.startsWith('https://commons.wikimedia.org/wiki/File:'));
+    assert.ok(photo['license-url'].startsWith('https://creativecommons.org/'));
+    assert.ok(maps.some(s=>s.region===photo.region));
+    files.add(photo.src);
+  }
+  assert.equal(catalog.length,66);
+  assert.equal(maps.length,29);
+  assert.equal(files.size,124);
+  for(const file of files)assert.ok(statSync(join(__dirname,file)).size>0,file);
+});
+test('Shuffling shows every destination once, keeps maps distinct and excludes the last opening trio',()=>{
+  let seed=1345;
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const openers=new Set();
+  let previous=[];
+  for(let turn=0;turn<500;turn++){
+    const order=shuffleDeck(catalog,previous,random);
+    assert.equal(new Set(order).size,catalog.length);
+    assert.equal(order.length,catalog.length);
+    assert.ok(order.slice(0,3).every(p=>!previous.includes(p.id)));
+    openers.add(order[0].id);
+    previous=order.slice(0,3).map(p=>p.id);
+    for(let n=0;n<order.length;n+=3){
+      const triple=order.slice(n,n+3);
+      assert.equal(new Set(triple.map(p=>p.region)).size,3);
+      assert.equal(new Set(triple.map(p=>p.country)).size,3);
+      assert.ok(new Set(triple.map(p=>p.continent)).size>1);
+    }
+  }
+  assert.ok(openers.size>60);
 });
 
 globalThis.window = globalThis;
