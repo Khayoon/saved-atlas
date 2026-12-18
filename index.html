@@ -14,6 +14,7 @@
 <script src="geocode.js" defer></script>
 <script src="planner.js" defer></script>
 <script src="welcome.js" defer></script>
+<script src="gallery.js" defer></script>
 <script src="terrain.js" defer></script>
 <script src="climate.js" defer></script>
 </head>
@@ -27,26 +28,16 @@
  <main class="wrap intro">
   <div class="titleBlock">
    <h1>Your saved places,<br><em>on one map.</em></h1>
-   <p>Turn your Google Maps lists into a travel atlas. Explore by city or metro area, build routes and compare months to visit.</p>
+   <p>Explore your Google Maps lists by city or metro area. Plan routes and compare the best months to visit.</p>
   </div>
-  <section class="guide" aria-labelledby="guideTitle">
-   <h2 id="guideTitle">How to get your lists</h2>
-   <ol>
-    <li><span>1</span><div>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout <svg width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a> and click <b>Deselect all</b>.</div></li>
-    <li class="keyStep"><span>2</span><div><b>Check only <mark>Saved</mark>.</b> <strong>Skip both Maps sections.</strong><small>Find “Saved” under S. It contains your lists, including <i>Want to go</i> and <i>Favorites</i>.</small></div></li>
-    <li><span>3</span><div>Click <b>Next step</b>, choose <b>Export once</b> and select <b>Create export</b>. Download the ZIP when it’s ready.</div></li>
-   </ol>
-  </section>
   <section id="importPanel" aria-label="Import Google Takeout lists">
    <div id="dropzone">
     <div id="pickPanel">
-     <img src="map.svg" alt="" width="324" height="202" class="mapArt">
-     <h2>Drop your ZIP or CSV here</h2>
-     <p class="desktopHint">Use the whole Takeout ZIP or pick CSV files from the <b>Saved</b> folder.</p>
-     <p class="mobileHint">In <a href="#guideTitle">Google Takeout</a>, check only <b>Saved</b>.<br><strong>Skip both Maps sections.</strong></p>
+     <span class="dropHint">or drop your ZIP or CSV here</span>
      <button id="browse" class="fileBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Choose files</button>
      <input id="importFiles" type="file" multiple accept=".csv,.zip,text/csv,application/zip" hidden aria-label="Choose a ZIP or CSV from Saved">
     </div>
+    <p class="mobileHint">In <a href="#guideTitle">Google Takeout</a>, choose <b>Saved</b>. <strong>Skip both Maps sections.</strong></p>
     <div id="selection" hidden>
      <h2>Choose your lists</h2>
      <p>Only selected lists will appear on the map.</p>
@@ -61,11 +52,69 @@
    <div class="privacyLine"><svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg>Files stay in your browser. No uploads to a server.</div>
    <noscript>Enable JavaScript to import your list on this device.</noscript>
   </section>
+  <section class="guide" aria-labelledby="guideTitle">
+   <h2 id="guideTitle">How to get your lists</h2>
+   <ol>
+    <li><span>1</span><div>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout <svg width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a> and click <b>Deselect all</b>.</div></li>
+    <li class="keyStep"><span>2</span><div><b>Check only <mark>Saved</mark>.</b> <strong>Skip both Maps sections.</strong><small>Look under S for lists like <i>Want to go</i> and <i>Favorites</i>.</small></div></li>
+    <li><span>3</span><div>Click <b>Next step</b>, choose <b>Export once</b> and select <b>Create export</b>. Download the ZIP when it’s ready.</div></li>
+   </ol>
+  </section>
+  <section class="gallery" aria-label="Destination photos and sample maps">
+   <div class="scenes">
+    <button class="scene cover" aria-haspopup="dialog" aria-label="Enlarge photo of Positano, Italy" data-title="Positano, Italy" data-source="https://commons.wikimedia.org/wiki/File:Positano_panorama.jpg" data-credit="Nicola Cerroni" data-license="CC BY-SA 4.0">
+     <img alt="Pastel houses on the cliffs of Positano above bright blue water" width="1280" height="720" fetchpriority="high" src="gallery/positano.jpg">
+     <span class="photoLabel"><b>Positano</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Amalfi Coast, Italy</span></span>
+    </button>
+    <button class="scene" aria-haspopup="dialog" aria-label="Enlarge photo of Lake Louise, Canada" data-title="Lake Louise, Canada" data-source="https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg" data-credit="Chensiyuan" data-license="CC BY-SA 4.0">
+     <img alt="Turquoise Lake Louise beneath snow-capped mountains in the Canadian Rockies" width="1280" height="718" src="gallery/lake-louise.jpg">
+     <span class="photoLabel"><b>Lake Louise</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Alberta, Canada</span></span>
+    </button>
+    <button class="scene" aria-haspopup="dialog" aria-label="Enlarge photo of Kyoto, Japan" data-title="Kiyomizu-dera, Kyoto, Japan" data-source="https://commons.wikimedia.org/wiki/File:Kiyomizudera_autumn.jpg" data-credit="lumoplank" data-license="CC0 1.0">
+     <img alt="The wooden terrace of Kiyomizu-dera surrounded by red and gold autumn leaves" width="1280" height="960" src="gallery/kyoto.jpg">
+     <span class="photoLabel"><b>Kyoto</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Kiyomizu-dera, Japan</span></span>
+    </button>
+   </div>
+   <div class="mapShelf">
+    <div class="mapHeading"><h2>Sample maps</h2><span>Click to enlarge</span></div>
+    <div class="mapSamples">
+     <button class="sheet" aria-haspopup="dialog" aria-label="Enlarge sample map of Southern Europe, 1,394 places" data-title="Southern Europe" data-full="gallery/southern-europe.png">
+      <span class="mapCrop"><img alt="Southern Europe with 1,394 saved places counted by country" src="gallery/southern-europe-preview.png" width="540" height="365"></span>
+      <span class="mapLabel">Southern Europe<svg class="expandArt" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
+     </button>
+     <button class="sheet" aria-haspopup="dialog" aria-label="Enlarge sample map of Canada, 559 places" data-title="Canada" data-full="gallery/canada.png">
+      <span class="mapCrop"><img alt="Canada with 559 saved places counted by province and territory" src="gallery/canada-preview.png" width="540" height="365"></span>
+      <span class="mapLabel">Canada<svg class="expandArt" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
+     </button>
+     <button class="sheet" aria-haspopup="dialog" aria-label="Enlarge sample map of East Asia, 366 places" data-title="East Asia" data-full="gallery/east-asia.png">
+      <span class="mapCrop"><img alt="East Asia with 366 saved places counted by country and area" src="gallery/east-asia-preview.png" width="540" height="365"></span>
+      <span class="mapLabel">East Asia<svg class="expandArt" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
+     </button>
+    </div>
+   </div>
+  </section>
  </main>
+ <dialog id="galleryDialog" aria-labelledby="galleryTitle">
+  <div class="viewerTop">
+   <div class="modes" role="group" aria-label="View">
+    <button id="viewPhoto">Photo</button><button id="viewRegion">Map</button>
+   </div>
+   <span id="galleryIndex"></span>
+   <button id="closeView" aria-label="Close gallery" autofocus><svg width="21" height="21" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="zoomFrame" tabindex="0" role="region" aria-label="Enlarged image. Use plus and minus to zoom.">
+   <button id="zoomArt" aria-label="Zoom in"><img id="largeArt" alt="" draggable="false"></button>
+  </div>
+  <div class="viewerBottom">
+   <button id="prevView" aria-label="Previous destination"><svg width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+   <div aria-live="polite"><h2 id="galleryTitle"></h2><div id="galleryCredit"></div></div>
+   <button id="nextView" aria-label="Next destination"><svg width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+ </dialog>
  <footer class="wrap landingFoot"><span>Saved Atlas <span class="littleDot">·</span> Independent trip planner</span><button id="helpBtn">Import help</button><a href="https://github.com/Khayoon/saved-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
  <dialog id="privacyDialog" aria-labelledby="privacyTitle">
   <h2 id="privacyTitle">Your lists stay on this device</h2>
-  <p>This site downloads the same map and monthly weather data for everyone. Your browser opens the selected files locally. The app sends no place names, coordinates, lists or notes to a server.</p>
+  <p>Your browser opens the selected files locally. The app sends no place names, coordinates, lists or notes from your files to a server. The sample photos, regional maps and climate data come from this site. The gallery is the same for everyone.</p>
   <p>GitHub Pages serves the site and receives normal page requests. Choosing a link to Google Maps or Directions shares that destination or route with Google.</p>
   <p>Refresh the page or use <b>New list</b> to clear your session. Export a copy of your trip before leaving if you want to keep it.</p>
   <button class="fileBtn closeInfo">Got it</button>

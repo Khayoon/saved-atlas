@@ -14,6 +14,7 @@
 
 ## Use your atlas
 
+- Select any gallery image to see it full size. Switch between **Photo** and **Map** to explore the same region, or use the arrows to move through the gallery. Select the map to zoom and drag to pan. The examples are separate from your imported lists.
 - **Explore** a country, open a state or province, then select a metropolitan area to see its places. Use **Group by** for nearby cities, themes, seasons or individual places. Local areas outside mapped metros have a separate label.
 - **Routes** suggests stops in order of proximity. Straight-line segments can cross water or borders. Check roads and transport before leaving.
 - **When to go** ranks months by historical daytime highs and rainfall for your weather preference. These estimates omit prices, closures, crowds and live forecasts.
@@ -36,6 +37,18 @@ The atlas uses generalized borders and nearby settlements, so assignments around
 Download the code and open `index.html` in a current browser with native gzip and raw deflate support. If local file restrictions prevent scripts loading, run `python -m http.server 8000 --bind 127.0.0.1` from the project directory and visit [localhost](http://127.0.0.1:8000/). No build, dependencies or API key are needed. Run `node --test test.cjs` with Node.js 22 or newer for sample import and geography checks.
 
 ## Data and credits
+
+### Gallery
+
+The sample maps show aggregate counts by region. The gallery pairs them with three photographs from Wikimedia Commons. The photos are locally hosted, unmodified 1,280-pixel versions. Previews use a closer crop in the page layout. Select a photo to see its full frame and credit.
+
+| Photograph | Photographer | License |
+| --- | --- | --- |
+| [Positano panorama](https://commons.wikimedia.org/wiki/File:Positano_panorama.jpg) | Nicola Cerroni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Lake Louise panorama](https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg) | Chensiyuan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Kiyomizudera autumn](https://commons.wikimedia.org/wiki/File:Kiyomizudera_autumn.jpg) | lumoplank | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+### Geography and climate
 
 - [Natural Earth](https://www.naturalearthdata.com/) provides public-domain land, water and administrative boundaries. Outlines are simplified.
 - [GeoNames](https://www.geonames.org/export/) provides settlement names and locations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cities500 data was filtered, rounded and adapted for offline lookup.
