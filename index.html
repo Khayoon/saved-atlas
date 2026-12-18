@@ -60,7 +60,7 @@
     <li><span>3</span><div>Click <b>Next step</b>, choose <b>Export once</b> and select <b>Create export</b>. Download the ZIP when it’s ready.</div></li>
    </ol>
   </section>
-  <section class="gallery" aria-label="Destination photos and sample maps">
+  <section class="gallery" aria-roledescription="carousel" aria-label="Destination photos and sample maps">
    <div class="scenes">
     <button class="scene cover" aria-haspopup="dialog" aria-label="Enlarge photo of Positano, Italy" data-title="Positano, Italy" data-source="https://commons.wikimedia.org/wiki/File:Positano_panorama.jpg" data-credit="Nicola Cerroni" data-license="CC BY-SA 4.0">
      <img alt="Pastel houses on the cliffs of Positano above bright blue water" width="1280" height="720" fetchpriority="high" src="gallery/positano.jpg">
@@ -76,7 +76,15 @@
     </button>
    </div>
    <div class="mapShelf">
-    <div class="mapHeading"><h2>Sample maps</h2><span>Click to enlarge</span></div>
+    <div class="mapHeading">
+     <h2>Sample maps</h2>
+     <div class="galleryControls" role="group" aria-label="Destination slideshow">
+      <button id="previousSet" aria-label="Previous set of destinations" title="Previous set"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span id="setNumber" aria-live="off">1 / 4</span>
+      <button id="nextSet" aria-label="Next set of destinations" title="Next set"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="toggleRotation" aria-label="Pause slideshow" title="Pause slideshow"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pauseIcon" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5Z"/><path class="playIcon" d="M3 1v14l11-7Z"/></svg><span>Pause</span></button>
+     </div>
+    </div>
     <div class="mapSamples">
      <button class="sheet" aria-haspopup="dialog" aria-label="Enlarge sample map of Southern Europe, 1,394 places" data-title="Southern Europe" data-full="gallery/southern-europe.png">
       <span class="mapCrop"><img alt="Southern Europe with 1,394 saved places counted by country" src="gallery/southern-europe-preview.png" width="540" height="365"></span>
@@ -94,6 +102,44 @@
    </div>
   </section>
  </main>
+ <template id="moreDestinations">
+  <article data-name="Machu Picchu" data-subtitle="Andes, Peru" data-title="Machu Picchu, Peru" data-source="https://commons.wikimedia.org/wiki/File:Peru_Machu_Picchu_Sunrise_2.jpg" data-credit="Allard Schmidt" data-license="CC BY-SA 3.0">
+   <img alt="Sunrise clouds drifting between the stone terraces of Machu Picchu and Huayna Picchu" src="gallery/machu-picchu.jpg">
+   <img alt="South America with 207 saved places by country and area" data-map="South America" data-count="207" src="gallery/south-america-preview.png" data-full="gallery/south-america.png">
+  </article>
+  <article data-name="Wadi Rum" data-subtitle="Jordan" data-title="Wadi Rum, Jordan" data-source="https://commons.wikimedia.org/wiki/File:Wadi_Rum_desert_landscape%2C_Jordan%2C_2018.jpg" data-credit="Middle East Minorities" data-license="CC BY 4.0" data-author-url="https://middleeastminorities.org/">
+   <img alt="Red desert sand and sunlit sandstone formations in Wadi Rum" src="gallery/wadi-rum.jpg">
+   <img alt="West Asia with 818 saved places by country and area" data-map="West Asia" data-count="818" src="gallery/west-asia-preview.png" data-full="gallery/west-asia.png">
+  </article>
+  <article data-name="Reine" data-subtitle="Lofoten, Norway" data-title="Reine, Norway" data-source="https://commons.wikimedia.org/wiki/File:Reine-3.jpg" data-credit="Michael Haferkamp" data-license="CC BY-SA 3.0">
+   <img alt="A view over the fishing village of Reine, narrow channels and mountains in Lofoten" src="gallery/reine.jpg">
+   <img alt="Northern Europe with 549 saved places by country and area" data-map="Northern Europe" data-count="549" src="gallery/northern-europe-preview.png" data-full="gallery/northern-europe.png">
+  </article>
+  <article data-name="Oia" data-subtitle="Santorini, Greece" data-title="Oia, Greece" data-source="https://commons.wikimedia.org/wiki/File:Santorini_Oia.jpg" data-credit="Danbu14" data-license="CC BY-SA 3.0">
+   <img alt="Blue domes and white church walls above the Santorini caldera" src="gallery/oia.jpg">
+   <img alt="Greece with 251 saved places by region" data-map="Greece" data-count="251" src="gallery/greece-preview.png" data-full="gallery/greece.png">
+  </article>
+  <article data-name="London" data-subtitle="Tower Bridge, England" data-title="Tower Bridge, London, United Kingdom" data-source="https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_dusk%2C_London.jpg" data-credit="Goyaldevender" data-license="CC BY-SA 3.0">
+   <img alt="Tower Bridge and boats on the River Thames in the evening light" src="gallery/tower-bridge.jpg">
+   <img alt="United Kingdom with 376 saved places by region" data-map="United Kingdom" data-count="376" src="gallery/united-kingdom-preview.png" data-full="gallery/united-kingdom.png">
+  </article>
+  <article data-name="Hạ Long Bay" data-subtitle="Vietnam" data-title="Hạ Long Bay, Vietnam" data-source="https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay%2C_Ti_T%E1%BB%91p_Island%2C_2020-01_CN-01.jpg" data-credit="© Steffen Schmitz (Carschten)" data-license="CC BY-SA 4.0">
+   <img alt="Green limestone islands and boats on Hạ Long Bay seen from Ti Tốp Island" src="gallery/ha-long.jpg">
+   <img alt="Southeast Asia with 96 saved places by country and area" data-map="Southeast Asia" data-count="96" src="gallery/southeast-asia-preview.png" data-full="gallery/southeast-asia.png">
+  </article>
+  <article data-name="Mont Saint-Michel" data-subtitle="Normandy, France" data-title="Mont Saint-Michel, France" data-source="https://commons.wikimedia.org/wiki/File:1002_Mont-Saint-Michel_reflecting_in_the_water_during_sunset_Photo_by_Giles_Laurent.jpg" data-credit="Giles Laurent" data-license="CC BY-SA 4.0">
+   <img alt="The abbey and island of Mont Saint-Michel reflected in the water at sunset" src="gallery/mont-saint-michel.jpg">
+   <img alt="Western Europe with 759 saved places by country and area" data-map="Western Europe" data-count="759" src="gallery/western-europe-preview.png" data-full="gallery/western-europe.png">
+  </article>
+  <article data-name="Bavaria" data-subtitle="Neuschwanstein, Germany" data-title="Neuschwanstein Castle, Germany" data-source="https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_Herbst.jpg" data-credit="Otto Domes" data-license="CC BY-SA 4.0">
+   <img alt="The towers of Neuschwanstein above autumn woods in Bavaria" src="gallery/neuschwanstein.jpg">
+   <img alt="Germany with 209 saved places by region" data-map="Germany" data-count="209" src="gallery/germany-preview.png" data-full="gallery/germany.png">
+  </article>
+  <article data-name="Chefchaouen" data-subtitle="Morocco" data-title="Chefchaouen, Morocco" data-source="https://commons.wikimedia.org/wiki/File:Chefchaouen_%28Blue_City%29.jpg" data-credit="Allenfleming" data-license="CC BY-SA 4.0">
+   <img alt="Blue steps and whitewashed homes on a hillside lane in Chefchaouen" src="gallery/chefchaouen.jpg">
+   <img alt="North Africa with 179 saved places by country and area" data-map="North Africa" data-count="179" src="gallery/north-africa-preview.png" data-full="gallery/north-africa.png">
+  </article>
+ </template>
  <dialog id="galleryDialog" aria-labelledby="galleryTitle">
   <div class="viewerTop">
    <div class="modes" role="group" aria-label="View">

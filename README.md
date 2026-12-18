@@ -14,7 +14,8 @@
 
 ## Use your atlas
 
-- Select any gallery image to see it full size. Switch between **Photo** and **Map** to explore the same region, or use the arrows to move through the gallery. Select the map to zoom and drag to pan. The examples are separate from your imported lists.
+- Every six seconds the gallery shows three new destinations with their matching maps. Use **Pause** to hold a set or the arrows to move between sets. With reduced motion enabled, select **Play** to start.
+- Select a photo or map to see it full size. The slideshow waits while you use the viewer. Switch between **Photo** and **Map** to explore the same area, or use the arrows to browse all twelve pairs. Select the map to zoom and drag to pan. The examples are separate from your imported lists.
 - **Explore** a country, open a state or province, then select a metropolitan area to see its places. Use **Group by** for nearby cities, themes, seasons or individual places. Local areas outside mapped metros have a separate label.
 - **Routes** suggests stops in order of proximity. Straight-line segments can cross water or borders. Check roads and transport before leaving.
 - **When to go** ranks months by historical daytime highs and rainfall for your weather preference. These estimates omit prices, closures, crowds and live forecasts.
@@ -40,13 +41,22 @@ Download the code and open `index.html` in a current browser with native gzip an
 
 ### Gallery
 
-The sample maps show aggregate counts by region. The gallery pairs them with three photographs from Wikimedia Commons. The photos are locally hosted, unmodified 1,280-pixel versions. Previews use a closer crop in the page layout. Select a photo to see its full frame and credit.
+The sample maps show aggregate counts by region. The gallery pairs them with twelve photographs from Wikimedia Commons. The photos are locally hosted, unmodified 1,280-pixel versions. Previews use a closer crop in the page layout. Select a photo to see its full frame and credit.
 
 | Photograph | Photographer | License |
 | --- | --- | --- |
 | [Positano panorama](https://commons.wikimedia.org/wiki/File:Positano_panorama.jpg) | Nicola Cerroni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Lake Louise panorama](https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg) | Chensiyuan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Kiyomizudera autumn](https://commons.wikimedia.org/wiki/File:Kiyomizudera_autumn.jpg) | lumoplank | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Machu Picchu, Peru](https://commons.wikimedia.org/wiki/File:Peru_Machu_Picchu_Sunrise_2.jpg) | Allard Schmidt | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Wadi Rum, Jordan](https://commons.wikimedia.org/wiki/File:Wadi_Rum_desert_landscape%2C_Jordan%2C_2018.jpg) | [Middle East Minorities](https://middleeastminorities.org/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Reine, Norway](https://commons.wikimedia.org/wiki/File:Reine-3.jpg) | Michael Haferkamp | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Oia, Greece](https://commons.wikimedia.org/wiki/File:Santorini_Oia.jpg) | Danbu14 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Tower Bridge, London, United Kingdom](https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_dusk%2C_London.jpg) | Goyaldevender | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Hạ Long Bay, Vietnam](https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay%2C_Ti_T%E1%BB%91p_Island%2C_2020-01_CN-01.jpg) | © Steffen Schmitz (Carschten) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Mont Saint-Michel, France](https://commons.wikimedia.org/wiki/File:1002_Mont-Saint-Michel_reflecting_in_the_water_during_sunset_Photo_by_Giles_Laurent.jpg) | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Neuschwanstein Castle, Germany](https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_Herbst.jpg) | Otto Domes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Chefchaouen, Morocco](https://commons.wikimedia.org/wiki/File:Chefchaouen_%28Blue_City%29.jpg) | Allenfleming | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ### Geography and climate
 

@@ -3,6 +3,27 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {deflateRawSync} = require('node:zlib');
+const {readFileSync,statSync} = require('node:fs');
+const {join} = require('node:path');
+
+test('Each slideshow photo has its own matching map preview and full-size map',()=>{
+  const html=readFileSync(join(__dirname,'index.html'),'utf8');
+  const files=[...html.matchAll(/(?:data-full|src)="gallery\/([^"]+)"/g)].map(match=>match[1]);
+  const photos=files.filter(file=>file.endsWith('.jpg'));
+  const previews=files.filter(file=>file.endsWith('-preview.png'));
+  const maps=files.filter(file=>file.endsWith('.png')&&!file.endsWith('-preview.png'));
+  const pairs=[
+    ['positano','southern-europe'],['lake-louise','canada'],['kyoto','east-asia'],
+    ['machu-picchu','south-america'],['wadi-rum','west-asia'],['reine','northern-europe'],
+    ['oia','greece'],['tower-bridge','united-kingdom'],['ha-long','southeast-asia'],
+    ['mont-saint-michel','western-europe'],['neuschwanstein','germany'],['chefchaouen','north-africa']
+  ];
+  assert.deepEqual(photos,pairs.map(([photo])=>photo+'.jpg'));
+  assert.deepEqual(previews,pairs.map(([,map])=>map+'-preview.png'));
+  assert.deepEqual(maps,pairs.map(([,map])=>map+'.png'));
+  for(const file of files) assert.ok(statSync(join(__dirname,'gallery',file)).size>0,file);
+});
+
 globalThis.window = globalThis;
 for (const script of ['import','geocode','terrain','climate']) require('./' + script + '.js');
 const header = 'Title,Note,URL,Tags,Comment\r\n';

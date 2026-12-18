@@ -85,14 +85,29 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
 .cover .photoLabel span{font-size:16px;gap:5px}
 .cover .photoLabel svg{width:17px;height:17px}
 .mapHeading,.mapLabel{display:flex;align-items:center;justify-content:space-between}
-.mapHeading{gap:16px;margin-bottom:12px}
+.mapHeading{gap:10px;margin-bottom:10px}
 .mapHeading h2{font:600 21px/1.2 var(--serif);letter-spacing:-.5px}
-.mapHeading span{font-size:13px;color:#516f64}
+.galleryControls{display:flex;align-items:center;gap:2px;color:#285b4e}
+.galleryControls button{min-height:34px;min-width:34px;border-radius:18px;font-size:13px;font-weight:600}
+.galleryControls button:hover{background:#e2ede3}
+#setNumber{font-size:13px;color:#45645a;min-width:35px;text-align:center;font-variant-numeric:tabular-nums}
+#toggleRotation{border:1px solid #bcd2c8;gap:5px;margin-left:7px;width:84px;background:#f7fbf5;color:#145e50}
+#toggleRotation:hover{background:#e2f0e6;border-color:#72a394}
+#toggleRotation:not(.stopped) .playIcon,#toggleRotation.stopped .pauseIcon{display:none}
+.scenes,.mapSamples{position:relative}
+.gallery .previousFrame{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.scene.longName:not(.cover) .photoLabel b{font-size:clamp(17px,1.62vw,25px)}
+.cover.longName .photoLabel b{font-size:clamp(28px,3.14vw,47px);text-wrap:balance}
+.cover.longName::after{background:linear-gradient(0deg,#041d24db,rgba(4,28,28,.30) 40%,transparent 65%)}
+.scene[data-title^="Machu"] img{object-position:60% 50%}
+.scene[data-title^="Wadi"] img{object-position:50% 72%}
 .mapSamples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sheet{display:block;text-align:left;cursor:zoom-in;min-width:0;color:#224e44}
 .mapCrop{aspect-ratio:1.62;border-radius:12px;box-shadow:inset 0 0 0 1px #1055450d;background:#e1eeee}
 .mapCrop::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #19423917}
 .mapCrop img{width:141.5%;height:auto;left:-4.6%;top:50%;transform:translateY(-50.7%);transform-origin:38.5% 50.7%}
+.sheet.narrowSheet .mapCrop img{width:181%;left:-5%;transform:translateY(-53%);transform-origin:30% 53%}
+.sheet.germanSheet .mapCrop img{width:147%;left:-6%;transform:translateY(-50%)}
 .mapLabel{gap:3px;font-weight:600;font-size:14px;line-height:1.25;padding:9px 2px 0}
 .expandArt{color:#447266}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -146,13 +161,16 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
  .mast nav{gap:14px;font-size:12.5px}.mast .sample{padding:7px 10px;gap:4px}.mast .sample svg{display:none}#privacyBtn{gap:3px}
  .intro{display:flex;flex-direction:column;align-items:stretch;padding:25px 0;gap:22px}
  .titleBlock{align-self:start}.titleBlock h1{font-size:clamp(36px,10.7vw,56px)}.titleBlock p{margin-top:10px;font-size:15px;line-height:1.5}
- #importPanel{order:1}.gallery{display:contents}.scenes{order:2;aspect-ratio:1.55;grid-template-columns:1.35fr 1fr;gap:7px}.guide{order:3;padding-top:0;border:0}.mapShelf{order:4}
+ #importPanel{order:1}.gallery{display:contents}.scenes{order:2;aspect-ratio:1.55;grid-template-columns:1.35fr 1fr;gap:7px}.guide{order:4;padding-top:0;border:0}.mapShelf{order:3;margin-top:-8px}
  .scene{border-radius:13px}.photoLabel span{display:none}.cover .photoLabel span{display:flex;font-size:11px}.photoLabel b{font-size:clamp(16px,4.7vw,23px)}.photoLabel{left:10px;bottom:10px}.cover .photoLabel{left:12px;bottom:14px;gap:3px}.cover .photoLabel b{font-size:clamp(25px,7vw,35px)}.cover .photoLabel svg{width:13px;height:13px}
  #dropzone{border-radius:14px;padding:13px 10px}#dropzone h2{font-size:23px}#dropzone p{font-size:14px;margin:8px auto 14px}.fileBtn{font-size:14px;min-width:142px;min-height:44px;padding:10px 15px}#browse{min-width:0;gap:7px;padding:10px 13px}#pickPanel{gap:13px}.dropHint{font-size:13.5px;max-width:126px;line-height:1.35;text-align:left}
  #dropzone .mobileHint{display:block;font-size:12px;margin:10px auto 0;line-height:1.5;max-width:none}#pickPanel[hidden]~.mobileHint{display:none}
  .mobileHint a{color:#106052;font-weight:600}.mobileHint strong{color:#8f4024;display:inline-block}.privacyLine{padding:9px 0 0;font-size:11.5px;gap:5px}
  #guideTitle{scroll-margin-top:18px}.guide ol{gap:14px;margin-top:12px}.guide li{gap:10px}.landingFoot{gap:16px;flex-wrap:wrap;font-size:12px;padding:18px 0}.landingFoot>span{flex-basis:100%}
- .mapLabel{font-size:12.5px;min-height:38px;align-items:baseline}.mapLabel svg{display:none}.mapCrop{border-radius:9px;aspect-ratio:1.5}.mapHeading span{font-size:0}.mapHeading span::before{content:"Tap to enlarge";font-size:12px}
+ .mapLabel{font-size:12.5px;height:39px;align-items:baseline}.mapLabel svg{display:none}.mapCrop{border-radius:9px;aspect-ratio:1.5}
+ .mapHeading{gap:3px;margin-bottom:8px}.mapHeading h2{font-size:19px}.galleryControls{gap:0}.galleryControls button{min-width:37px;min-height:37px}
+ #toggleRotation{width:72px;margin-left:3px;font-size:12px}.scene.longName:not(.cover) .photoLabel b{font-size:clamp(15px,4.3vw,22px)}.cover.longName .photoLabel b{font-size:clamp(22px,6.1vw,29px)}
+ .scenes.previousFrame{width:100%;height:100%}.photoLabel b{overflow-wrap:anywhere}
  #home #galleryDialog{width:96vw}.viewerTop,.viewerBottom{padding:10px;gap:6px}#galleryCredit{font-size:12px}.modes button{min-width:58px}.viewerBottom #prevView,.viewerBottom #nextView{width:33px;height:33px}
 }
 @media(max-height:550px){
@@ -164,4 +182,5 @@ body.welcome{overflow:auto;background:#faf9f3;color:#153932}
 .titleBlock p{text-wrap:pretty}
 body.welcome:has(#galleryDialog[open]){overflow:hidden}
 @media(max-width:740px){#dropzone .mobileHint{font-size:13px}.dropHint{text-wrap:balance}}
+@media(max-width:380px){#toggleRotation{width:36px}#toggleRotation span{display:none}.mapHeading h2{font-size:17px}.mapLabel{font-size:11px}.cover.longName .photoLabel b{font-size:20px}.scene.longName:not(.cover) .photoLabel b{font-size:14px}}
 @media(max-width:360px){.mast nav{gap:6px;font-size:12px}.wordmark{font-size:18px}.wordmark img{width:25px}.mast .sample{padding:6px}.privacyLine{font-size:11px}#pickPanel{gap:9px}}
